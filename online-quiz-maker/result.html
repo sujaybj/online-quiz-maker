@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Result</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="screen">
+    <div class="resultBox">
+        <h2>Your Score</h2>
+        <div id="scoreValue" class="scoreCircle"></div>
+        <button onclick="window.location.href='index.html'">Home</button>
+    </div>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+let score = parseInt(localStorage.getItem("score"));
+let quizIndex = localStorage.getItem("currentQuiz");
+let total = quizzes[quizIndex].questions.length;
+
+let box = document.getElementById("scoreValue");
+box.innerText = score + " / " + total;
+
+if (score === 0) {
+    box.style.background = "#e74c3c";
+}
+</script>
+
+</body>
+</html>

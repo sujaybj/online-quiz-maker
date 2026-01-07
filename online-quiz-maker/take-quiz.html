@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Take Quiz</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="quiz-bg">
+    <div class="quiz-card">
+        <div class="quiz-progress" id="progress"></div>
+
+        <div class="quiz-question" id="question"></div>
+
+        <div id="options"></div>
+
+        <button class="next-btn" onclick="nextQuestion()">Next</button>
+    </div>
+</div>
+
+<script src="js/data.js"></script>
+<script>
+let quiz = quizzes[localStorage.getItem("currentQuiz")];
+let index = 0;
+let score = 0;
+let selected = null;
+
+function loadQuestion() {
+    let q = quiz.questions[index];
+    document.getElementById("progress").innerText =
+        `Question ${index + 1} / ${quiz.questions.length}`;
+
+    document.getElementById("question").innerText = q.question;
+
+    let optionsHTML = "";
+    q.options.forEach((opt, i) => {
+        optionsHTML += `
+            <div class="option" onclick="selectOption(${i}, this)">
+                ${opt}
+            </div>`;
+    });
+    document.getElementById("options").innerHTML = optionsHTML;
+    selected = null;
+}
+
+function selectOption(i, element) {
+    selected = i;
+    document.querySelectorAll(".option").forEach(o =>
+        o.classList.remove("selected")
+    );
+    element.classList.add("selected");
+}
+
+function nextQuestion() {
+    if (selected === null) {
+        alert("Please select an option");
+        return;
+    }
+
+    if (selected == quiz.questions[index].answer) {
+        score++;
+    }
+
+    index++;
+    if (index < quiz.questions.length) {
+        loadQuestion();
+    } else {
+        localStorage.setItem("score", score);
+        window.location.href = "result.html";
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

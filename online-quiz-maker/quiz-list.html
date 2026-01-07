@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz List</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container" id="list"></div>
+
+<script src="js/data.js"></script>
+<script>
+let list = document.getElementById("list");
+
+quizzes.forEach((quiz, index) => {
+    let div = document.createElement("div");
+    div.className = "card";
+    div.innerHTML = `
+        <h3>${quiz.title}</h3>
+        <button onclick="startQuiz(${index})">Take Quiz</button>
+    `;
+    list.appendChild(div);
+});
+
+function startQuiz(index) {
+    localStorage.setItem("currentQuiz", index);
+    window.location.href = "take-quiz.html";
+}
+</script>
+
+</body>
+</html>

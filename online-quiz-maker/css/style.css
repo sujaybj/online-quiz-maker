@@ -1,0 +1,160 @@
+* {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background: #f4f6f8;
+}
+
+header {
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding: 20px;
+}
+
+button {
+    padding: 10px 15px;
+    background: #3498db;
+    border: none;
+    color: white;
+    cursor: pointer;
+    margin-top: 10px;
+    border-radius: 5px;
+}
+
+button:hover {
+    background: #2980b9;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+
+.quiz-bg {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ccefe9, #b6e3e9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.quiz-card {
+    background: #e9f8f5;
+    width: 90%;
+    max-width: 700px;
+    padding: 25px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.quiz-progress {
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.quiz-question {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.option {
+    background: white;
+    border-radius: 30px;
+    padding: 15px;
+    margin-bottom: 12px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: 0.3s;
+}
+
+.option:hover {
+    border-color: #2bb3a6;
+}
+
+.option.selected {
+    background: #2bb3a6;
+    color: white;
+    border-color: #2bb3a6;
+}
+
+.next-btn {
+    width: 100%;
+    border-radius: 30px;
+    font-size: 16px;
+    margin-top: 20px;
+}
+.resultBox {
+    background: #ffffff;
+    padding: 30px;
+    width: 90%;
+    max-width: 400px;
+    text-align: center;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.resultTitle {
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.resultText {
+    font-size: 16px;
+    color: #555;
+}
+.screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f4f6f8;
+}
+
+
+.scoreCircle {
+    width: 120px;
+    height: 120px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: #2bb3a6;
+    color: white;
+    font-size: 36px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.scoreZero {
+    background: #e74c3c; 
+}
+
+
+
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+}
